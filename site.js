@@ -20,9 +20,12 @@ enviar.onclick = () => {
 const menu = document.querySelector(".menu");
 const header = document.querySelector("header");
 const atalhos = document.querySelector(".atalhos");
-const primeiro = header.querySelector("nav a");
+const navegacao = header.querySelector("nav");
+const primeiro = navegacao.querySelector("a");
+const menuMovel = matchMedia("(max-width:740px)");
 const fundo = document.querySelectorAll("main,footer,.atalhos,.brand,.skip-link");
 function alternar(aberto) {
+  navegacao.inert = menuMovel.matches && !aberto;
   fundo.forEach(el => el.inert = aberto);
   header.classList.toggle("open", aberto);
   menu.setAttribute("aria-expanded", String(aberto));
@@ -42,7 +45,8 @@ document.addEventListener("keydown", e => {
     menu.focus();
   }
 });
-matchMedia("(max-width:740px)").onchange = () => alternar(false);
+menuMovel.onchange = () => alternar(false);
+alternar(false);
 
 // A mancha usa ruído em várias escalas, calculado uma vez numa tela pequena.
 function aquarela(retrato) {
@@ -95,12 +99,12 @@ function animar() {
   const altura = abertura.offsetHeight;
   const distancia = Math.min(altura, Math.max(0, -abertura.getBoundingClientRect().top));
   const topo = retrato.getBoundingClientRect().top;
-  planos.forEach((plano,i) => {
+  if (distancia < altura) planos.forEach((plano,i) => {
     const y = distancia * [.32,.18,.035][i];
     const zoom = 1 + distancia/altura * [.08,.14,.23][i];
     plano.style.transform = `translate3d(0,${y}px,0) scale(${zoom})`;
   });
-  if (topo < innerHeight && !revelar) revelar = aquarela(retrato);
+  if (topo < innerHeight && topo > -retrato.offsetHeight && !revelar) revelar = aquarela(retrato);
   revelar?.(Math.max(0,Math.min(1,(innerHeight-topo)/Math.min(innerHeight*.68,retrato.offsetHeight*.88))));
 }
 function atualizar() {
@@ -228,8 +232,7 @@ function brisaAoRolar() {
 function estadoSom() {
   const ligado = !silencioso && audio?.state === "running";
   som.setAttribute("aria-pressed", String(ligado));
-  som.lastChild.textContent = ligado ? "Silenciar" : "Som";
-  som.title = ligado ? "Silenciar som zen" : "Ativar som zen";
+  som.title = ligado ? "Silenciar som ambiente" : "Ativar som ambiente";
   if (ligado && !volume) {
     volume = audio.createGain();
     volume.gain.value = 0;

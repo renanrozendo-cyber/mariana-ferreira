@@ -84,13 +84,15 @@
     ritmo = 0;
     ultimo = null;
   }
-  const protegidos = [...document.querySelectorAll(
-    "p,h1,h2:not(#temas),h3,a:not(.brand,.skip-link),button,summary,label,textarea,address,.brand span,.assinatura span,.retrato-motion"
-  )];
+  const seletor = "p,h1,h2:not(#temas),h3,a:not(.brand,.skip-link),button,summary,label,textarea,address,.brand span,.assinatura span,.retrato-motion";
+  // Só consultar os elementos das seções que o voo atravessa neste quadro.
+  const grupos = [...document.querySelectorAll("header,main>section,footer,.atalhos")].map(secao => ({
+    secao, elementos:[...secao.querySelectorAll(seletor)]
+  }));
   // O título dos temas ocupa a tela inteira, mas só o texto central é obstáculo.
   const titulo = document.createRange();
   titulo.selectNodeContents(document.querySelector("#temas"));
-  protegidos.push(titulo);
+  grupos.find(g => g.secao.id==="terapia").elementos.push(titulo);
   const barra = document.querySelector(".atalhos");
 
   function contornar(x,y,tamanho,giro) {
@@ -102,13 +104,17 @@
     const folga = tamanho*.66+3;
     y = Math.max(folga,Math.min(y,faixa-folga));
     let limite = w;
-    for (const el of protegidos) {
-      const r = el.getBoundingClientRect();
-      if (!r.width || !r.height || r.left >= limite) continue;
-      const distancia = Math.max(r.top-y,y-r.bottom,0);
-      // Aproximação progressiva antes de alcançar a linha, também na volta.
-      const livre = Math.max(0,distancia-folga);
-      limite = Math.min(limite,r.left+livre*livre/Math.max(140,w*.25));
+    const curva = Math.max(140,w*.25);
+    const alcance = folga+Math.sqrt(curva*(x+folga));
+    for (const {secao,elementos} of grupos) {
+      const area = secao===barra ? teto : secao.getBoundingClientRect();
+      if (area.top>y+alcance || area.bottom<y-alcance) continue;
+      for (const el of elementos) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || r.left >= limite) continue;
+        const livre = Math.max(0,r.top-y-folga,y-r.bottom-folga);
+        limite = Math.min(limite,r.left+livre*livre/curva);
+      }
     }
     const largura = Math.min(tamanho,Math.max(12,limite-3)/(2*raio));
     const meio = largura*raio;

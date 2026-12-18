@@ -12,7 +12,7 @@
   const ctx = canvas.getContext("2d");
   const celular = matchMedia("(max-width: 900px), (any-pointer: coarse)");
   const folhas = new Map();
-  let semVideo = !video.canPlayType("video/mp4");
+  let semVideo = !video.canPlayType("video/mp4"), semQuadros = !ctx;
   let animar = false, sequencia = false, permitido = false;
   let destino = 0, posicao = 0, ultimo = 0, raf = 0, perto = false;
   let enviado = -1;
@@ -62,12 +62,10 @@
       img.decoding = "async";
       img.onload = solicitar;
       img.onerror = () => {
-        if (!folhas.has(i)) return;
-        if (!semVideo) {
-          sequencia = false;
-          folhas.clear();
-          preparar();
-        } else secao.classList.remove("com-movimento");
+        if (folhas.get(i)!==img) return;
+        semQuadros = true;
+        folhas.clear();
+        configurar();
       };
       img.src = `assets/cafe/quadros/${String(i).padStart(2,"0")}.webp`;
     }
@@ -112,7 +110,7 @@
     // Amortecimento independente da taxa de atualização e do tipo de rolagem.
     const dt = ultimo ? Math.min(50, agora - ultimo) : 16;
     ultimo = agora;
-    posicao += (destino - posicao) * (1 - Math.exp(-dt / 100));
+    posicao += (destino - posicao) * (1 - Math.exp(-dt / 72));
     if (Math.abs(destino - posicao) < .0003) posicao = destino;
     if (sequencia) pintar();
     else mostrar();
@@ -141,13 +139,15 @@
     configurar();
   });
   function configurar() {
-    sequencia = Boolean(ctx && (celular.matches || semVideo));
+    sequencia = !semQuadros && (celular.matches || semVideo);
     animar = (!reduzir.matches || permitido) && (sequencia || !semVideo);
-    botao.hidden = animar || !reduzir.matches;
+    botao.hidden = animar || !reduzir.matches || (semQuadros && semVideo);
     convite.classList.remove("revelando");
     if (!animar) {
       convite.style.removeProperty("clip-path");
       palavras.forEach(p => p.removeAttribute("style"));
+    } else if (!sequencia && video.readyState>=2) {
+      revelarConvite(video.currentTime*12);
     }
     secao.classList.toggle("com-movimento",animar);
     foto.classList.remove("sequencia");

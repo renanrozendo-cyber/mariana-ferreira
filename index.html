@@ -29,17 +29,13 @@
   </script>
   <link rel="icon" href="assets/borboleta.svg">
   <link rel="preload" href="assets/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/motion/motion.css">
-  <link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
-  <link rel="stylesheet" href="estilo.css?v=53">
-  <link rel="stylesheet" href="cinema.css?v=51">
+  <link rel="stylesheet" href="estilo.css?v=54">
+  <link rel="stylesheet" href="cinema.css?v=54">
   <link rel="stylesheet" href="cafe.css?v=51">
-  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <script defer src="movimento.js"></script>
-  <script defer src="site.js?v=51"></script>
-  <script defer src="cinema.js?v=51"></script>
-  <script defer src="voo.js?v=53"></script>
-  <script defer src="cafe.js?v=50"></script>
+  <script defer src="site.js?v=54"></script>
+  <script defer src="cinema.js?v=54"></script>
+  <script defer src="voo.js?v=54"></script>
+  <script defer src="cafe.js?v=54"></script>
 </head>
 <body>
   <!-- Serviço: olive-on-bone, Newsreader/Hanken, split fotográfico ampliado, navegação direta, surface-pairs, solid, footer-dark, close-photo. -->
@@ -60,7 +56,7 @@
     </div>
   </header>
   <main>
-    <section id="inicio" class="hero" data-enter aria-labelledby="titulo">
+    <section id="inicio" class="hero" aria-labelledby="titulo">
       <div class="camera">
         <picture><source media="(max-aspect-ratio: 3/5)" srcset="assets/serra-sm.webp"><img class="landscape" src="assets/serra.webp" width="2400" height="1600" fetchpriority="high" alt="Sol baixo entre as montanhas da serra"></picture>
         <picture><source media="(max-aspect-ratio: 3/5)" srcset="assets/encosta-sm.webp"><img class="landscape" src="assets/encosta.webp" width="2400" height="1600" alt=""></picture>
@@ -69,7 +65,7 @@
       <div class="wrap">
         <div class="intro">
           <p class="selo">Gestalt-terapia</p>
-          <h1 id="titulo" data-enter-whole>Um espaço para<br><em>se escutar.</em></h1>
+          <h1 id="titulo">Um espaço para<br><em>se escutar.</em></h1>
           <p class="lead">Psicoterapia individual em Maringá e online para adolescentes com mais de 12 anos e adultos.</p>
           <div class="actions"><a class="action" id="direto" rel="noreferrer" href="https://wa.me/5544998605053?text=Ol%C3%A1%2C%20Mariana%21%20Gostaria%20de%20saber%20o%20valor%20e%20os%20hor%C3%A1rios%20para%20uma%20primeira%20sess%C3%A3o.">Consultar horários no WhatsApp <svg aria-hidden="true"><use href="#seta"/></svg></a></div>
         </div>
@@ -184,7 +180,7 @@
   </main>
   <div class="atalhos" hidden>
     <a href="#contato">Contato</a>
-    <button id="som" aria-pressed="false" aria-label="Som ambiente"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Som</button>
+    <button id="som" aria-pressed="false" aria-label="Som ambiente" aria-controls="volume" title="Ativar som ambiente"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Som</button>
     <input type="range" id="volume" aria-label="Volume do som ambiente" min="0.01" max="0.35" step="0.01" value="0.15">
   </div>
   <footer class="closing"><div class="wrap bar"><span class="assinatura"><img src="assets/borboleta-clara.svg" width="50" height="42" alt=""><span>Mariana Roldão Ferreira<small>Psicóloga · CRP 08/24470</small></span></span><span><a href="https://unsplash.com/pt-br">Paisagens · Unsplash</a></span><span><a href="#inicio">Voltar ao início ↑</a></span></div></footer>

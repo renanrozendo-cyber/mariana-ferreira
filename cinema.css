@@ -3,12 +3,9 @@
   text-transform:uppercase;letter-spacing:.22em
 }
 .selo,.cena h3{position:relative;width:fit-content}
-.selo{padding:8px 16px;margin-bottom:30px}
-.selo:before,.cena h3:before{
-  content:"";position:absolute;inset:0;border:1px solid currentColor;
-  opacity:.78;pointer-events:none
-}
-.tracado,.leitura,.capitulos{display:none}
+.selo{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.selo:before{content:"";height:1px;width:42px;background:currentColor}
+.tracado,.capitulos{display:none}
 #terapia{color:var(--paper);background:#232b26;text-align:center}
 #temas{padding:32px 0}
 .cena{
@@ -28,47 +25,32 @@
 }
 .cena p{max-width:46ch;font-size:clamp(17px,1.5vw,25px);text-wrap:balance;line-height:1.5}
 @media(prefers-reduced-motion:no-preference) and (min-height:480px){
-  .selo:before,.projetando .ativa h3:before{animation:desenhar .85s ease-out both}
-  @keyframes desenhar{
-    from{clip-path:inset(49% 50%)}
-    42%{clip-path:inset(48% 0)}
-    to{clip-path:inset(0)}
-  }
-  .tracado,.leitura{display:block;pointer-events:none}
-  .tracado{opacity:.44;color:var(--paper);z-index:1}
-  .hero .tracado{z-index:-1;opacity:.5;animation:trilha 2.5s ease-out both}
-  @keyframes trilha{from{opacity:0;transform:scale(1.2) translateX(6%)}}
+  .tracado{display:block;opacity:.26;color:var(--paper);z-index:1}
+  .hero .tracado{z-index:-1;opacity:.24}
   .tracado path{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:2 6;vector-effect:non-scaling-stroke}
-  .leitura{
-    position:absolute;right:6.5%;top:31%;color:#fff9ecc9;font:400 12px monospace;
-    letter-spacing:.2em;z-index:2;text-shadow:0 1px 6px #0009
-  }
-  .hero .leitura{top:68%;z-index:-1}
   #terapia.projetando{height:300svh}
   .projetando .palco{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
   .projetando #temas{position:absolute;inset:10% 0 auto;z-index:3;padding:0}
   .projetando .cena{position:absolute;inset:0;min-height:0;padding:0 5vw;isolation:auto}
-  .projetando .cena img{opacity:var(--fusao,0)}
+  .projetando .cena img{opacity:0}
   .projetando .cena:not(:first-child):after{display:none}
-  .projetando .cena :is(h3,p){opacity:0;z-index:2;pointer-events:none}
-  .projetando .ativa :is(h3,p){opacity:1;animation:titular .7s cubic-bezier(.2,.8,.2,1) both}
-  .projetando .ativa p{animation-delay:.12s}
-  @keyframes titular{
-    from{opacity:0;transform:translateY(16px) scale(.88);filter:blur(5px)}
-    to{opacity:1;transform:none;filter:none}
+  .projetando .cena :is(h3,p){
+    opacity:0;z-index:2;pointer-events:none;transform:translateY(6px);
+    transition:opacity 90ms ease,transform 120ms var(--resposta)
   }
+  .projetando .ativa :is(h3,p){opacity:1;transform:none;transition:opacity 180ms ease 70ms,transform 240ms var(--resposta) 60ms}
+  .projetando:has(button:focus-visible) .cena :is(h3,p){transition:none}
   .projetando .capitulos{
     display:flex;position:absolute;bottom:max(9%,62px);left:50%;transform:translateX(-50%);
     gap:16px;z-index:3
   }
-  .capitulos button{position:relative;width:clamp(56px,8vw,104px);font:500 14px monospace;letter-spacing:.1em}
+  .capitulos button{position:relative;width:clamp(56px,8vw,104px);font:500 15px var(--font-text);font-variant-numeric:tabular-nums}
   .capitulos button:before,.capitulos button:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#fff7}
   .capitulos button:after{background:var(--paper);transform-origin:left;transform:scaleX(var(--avance,0))}
-  .capitulos button:hover,.capitulos button[aria-pressed=true]{color:#ffdfaf;transform:translateY(-2px)}
+  .capitulos button[aria-pressed=true]{color:#ffdfaf}
+  @media(hover:hover) and (pointer:fine){.capitulos button:hover{color:#ffdfaf}}
   @media(max-width:740px){
-    .hero .leitura{top:82%}
-    .leitura{font-size:10px;top:22%}
-    .tracado{opacity:.26}
+    .tracado{opacity:.16}
     .selo{font-size:10px;margin-bottom:22px}
   }
 }

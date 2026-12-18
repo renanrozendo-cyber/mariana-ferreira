@@ -4,6 +4,7 @@
   const palco = sequencia.querySelector(".palco");
   const capa = document.querySelector("#inicio");
   const cenas = [...palco.querySelectorAll(".cena")];
+  const imagens = cenas.map(cena => cena.querySelector("img"));
   const botoes = [...palco.querySelectorAll("button")];
   const movimento = matchMedia("(prefers-reduced-motion:no-preference) and (min-height:480px)");
   const limitar = n => Math.max(0, Math.min(1,n));
@@ -37,7 +38,7 @@
   }
   const inicio = trilhas(capa,true);
   const contar = trilhas(palco,false);
-  let quadro, anterior;
+  let quadro, anterior, indice;
   function renderizar() {
     quadro = null;
     if (!movimento.matches) return;
@@ -53,13 +54,16 @@
       const local = pos-i;
       const fusao = suavizar(limitar((local+.18)/.36));
       const camera = limitar((local+.18)/1.36);
-      cena.style.setProperty("--fusao",i ? fusao : 1);
-      cena.querySelector("img").style.transform =
+      imagens[i].style.opacity = i ? fusao : 1;
+      imagens[i].style.transform =
         `scale(${1.09+.24*camera}) translate3d(${(camera-.5)*(i%2?-7:7)}%,${2-camera*5}%,0)`;
-      cena.classList.toggle("ativa",i===ativa);
-      botoes[i].setAttribute("aria-pressed",String(i===ativa));
+      if (indice !== ativa) {
+        cena.classList.toggle("ativa",i===ativa);
+        botoes[i].setAttribute("aria-pressed",String(i===ativa));
+      }
       botoes[i].style.setProperty("--avance",limitar(local));
     });
+    indice = ativa;
   }
   function agendar() {
     if (!quadro && movimento.matches) quadro = requestAnimationFrame(renderizar);
@@ -68,15 +72,15 @@
     anterior = null;
     sequencia.classList.toggle("projetando",movimento.matches);
     if (movimento.matches) renderizar();
-    else cenas.forEach(cena => {
-      cena.style.removeProperty("--fusao");
-      cena.querySelector("img").style.removeProperty("transform");
+    else imagens.forEach(img => {
+      img.style.removeProperty("opacity");
+      img.style.removeProperty("transform");
     });
   }
-  botoes.forEach((botao,i) => botao.addEventListener("click",() => {
+  botoes.forEach((botao,i) => botao.addEventListener("click",evento => {
     const {top,height} = sequencia.getBoundingClientRect();
     const destino = scrollY + top + (height-palco.offsetHeight)*(i+.5)/cenas.length;
-    scrollTo({top:destino,behavior:"smooth"});
+    scrollTo({top:destino,behavior:evento.detail ? "smooth" : "instant"});
   }));
   movimento.addEventListener("change",montar);
   addEventListener("scroll",agendar,{passive:true});

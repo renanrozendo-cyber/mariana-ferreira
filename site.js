@@ -109,7 +109,7 @@ addEventListener("resize",atualizar);
 reduzir.addEventListener("change",atualizar);
 atualizar();
 
-// Trilha em ré maior pentatônica com ondas suaves e entrada gradual.
+// Trilha em ré maior pentatônica, vento contínuo e brisa que responde à rolagem.
 const som = document.querySelector("#som");
 const Contexto = window.AudioContext || window.webkitAudioContext;
 let audio, volume, pausa, silencioso = false;
@@ -162,10 +162,58 @@ function ondas() {
   profundidade.gain.value = 210;
   ciclo.connect(profundidade).connect(filtro.frequency);
   const fundo = audio.createGain();
-  fundo.gain.value = .19;
+  fundo.gain.value = .16;
   fonte.connect(filtro).connect(fundo).connect(volume);
   ciclo.start();
   fonte.start();
+}
+// Vento calmo: ruído marrom filtrado, com uma brisa que cresce ao rolar a tela.
+let ventoGanho, ventoAlvo = 0, ventoNivel = 0, ventoTimer = null;
+function vento() {
+  const taxa = 22050;
+  const buffer = audio.createBuffer(1, taxa * 10, taxa);
+  const dados = buffer.getChannelData(0);
+  let ultimo = 0;
+  for (let i = 0; i < dados.length; i++) {
+    const branco = Math.random() * 2 - 1;
+    ultimo = (ultimo + .018 * branco) / 1.018;
+    dados[i] = ultimo * 3.2;
+  }
+  const fonte = audio.createBufferSource();
+  fonte.buffer = buffer;
+  fonte.loop = true;
+  const filtro = audio.createBiquadFilter();
+  filtro.type = "lowpass";
+  filtro.Q.value = .5;
+  filtro.frequency.value = 620;
+  const brisa = audio.createOscillator();
+  brisa.frequency.value = .05;
+  const amplitude = audio.createGain();
+  amplitude.gain.value = 150;
+  brisa.connect(amplitude).connect(filtro.frequency);
+  ventoGanho = audio.createGain();
+  ventoGanho.gain.value = 0;
+  fonte.connect(filtro).connect(ventoGanho).connect(volume);
+  fonte.start();
+  brisa.start();
+}
+function nivelVento() {
+  ventoNivel += (ventoAlvo - ventoNivel) * .08;
+  if (ventoNivel < .002) {
+    ventoNivel = 0;
+    if (ventoTimer) { clearInterval(ventoTimer); ventoTimer = null; }
+  }
+  if (ventoGanho) ventoGanho.gain.setTargetAtTime(ventoNivel * .13, audio.currentTime, .16);
+}
+let ultimoY = scrollY, ultimoInstante = 0;
+function brisaAoRolar() {
+  const agora = performance.now();
+  const deslocamento = Math.abs(scrollY - ultimoY);
+  const intervalo = Math.max(16, agora - ultimoInstante);
+  ventoAlvo = Math.max(ventoAlvo, Math.min(1, deslocamento / intervalo / 1.3));
+  if (!ventoTimer) ventoTimer = setInterval(() => { ventoAlvo *= .82; nivelVento(); }, 110);
+  ultimoY = scrollY;
+  ultimoInstante = agora;
 }
 function estadoSom() {
   const ligado = !silencioso && audio?.state === "running";
@@ -177,6 +225,7 @@ function estadoSom() {
     volume.connect(audio.destination);
     melodia();
     ondas();
+    vento();
     volume.gain.setTargetAtTime(.26,audio.currentTime,.8);
   }
 }
@@ -211,5 +260,6 @@ if (Contexto) {
   for (const tipo of ["click","touchend","keydown"]) {
     document.addEventListener(tipo,liberarSom,{passive:true});
   }
+  addEventListener("scroll",brisaAoRolar,{passive:true});
   tocar();
 } else som.hidden = true;

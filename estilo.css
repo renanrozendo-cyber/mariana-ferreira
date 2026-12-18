@@ -89,6 +89,9 @@ h2{font-size:clamp(56px,5.6vw,108px);line-height:1.03}
 #contato img{object-position:55% 6%}
 footer .bar{flex-wrap:wrap;gap:12px;text-align:center}
 .faq{border-top:1px solid var(--line)}
+.modalidades{max-width:40ch;margin-top:24px}
+#consultorio{font-style:normal;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:40ch;scroll-margin-top:32px}
+#consultorio .textlink{margin-top:6px}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;font-size:clamp(19px,1.55vw,26px);padding:24px 0;display:flex;gap:22px;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}

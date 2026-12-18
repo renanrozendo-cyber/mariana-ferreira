@@ -1,14 +1,15 @@
 // No celular, o canvas independe da permissão para reproduzir ou buscar no MP4.
-(() => {
-  const secao = document.querySelector("#cafe");
+document.querySelectorAll(".cena-rolagem").forEach(secao => {
   const trilho = secao.querySelector(".trilho-cafe");
   const foto = trilho.querySelector("figure");
   const video = foto.querySelector("video");
+  const fps = Number(video.dataset.fps);
+  const pasta = video.dataset.src.slice(0,video.dataset.src.lastIndexOf("/"));
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = foto.querySelector("canvas");
   const botao = foto.querySelector(".ativar-cafe");
   const convite = foto.querySelector(".convite-3d");
-  const palavras = [...convite.children];
+  const palavras = convite ? [...convite.children] : [];
   const ctx = canvas.getContext("2d");
   const celular = matchMedia("(max-width: 900px), (any-pointer: coarse)");
   const folhas = new Map();
@@ -33,6 +34,7 @@
   ];
   const limitar = v => Math.min(1, Math.max(0, v));
   function revelarConvite(quadro) {
+    if (!convite) return;
     // A mão alcança a xícara no quadro 26. O último gesto se completa no 72.
     convite.classList.toggle("revelando", quadro >= 26);
     if (quadro < 26) return;
@@ -67,7 +69,7 @@
         folhas.clear();
         configurar();
       };
-      img.src = `assets/cafe/quadros/${String(i).padStart(2,"0")}.webp`;
+      img.src = `${pasta}/quadros/${String(i).padStart(2,"0")}.webp`;
     }
     const img = folhas.get(i);
     return img.complete && img.naturalWidth ? img : null;
@@ -93,10 +95,10 @@
   }
   function mostrar() {
     if (!animar || sequencia || video.seeking || video.readyState < 1) return;
-    const quadro = Math.round(posicao * (Math.round(video.duration * 48) - 1));
+    const quadro = Math.round(posicao * (Math.round(video.duration * fps) - 1));
     if (quadro === enviado) return;
     enviado = quadro;
-    video.currentTime = (quadro + .25) / 48;
+    video.currentTime = (quadro + .25) / fps;
   }
   function desenhar(agora) {
     raf = 0;
@@ -142,8 +144,8 @@
     sequencia = !semQuadros && (celular.matches || semVideo);
     animar = (!reduzir.matches || permitido) && (sequencia || !semVideo);
     botao.hidden = animar || !reduzir.matches || (semQuadros && semVideo);
-    convite.classList.remove("revelando");
-    if (!animar) {
+    convite?.classList.remove("revelando");
+    if (!animar && convite) {
       convite.style.removeProperty("clip-path");
       palavras.forEach(p => p.removeAttribute("style"));
     } else if (!sequencia && video.readyState>=2) {
@@ -161,7 +163,7 @@
       perto = entrada.isIntersecting;
       if (!perto) folhas.clear();
       preparar();
-    }, {rootMargin:"130% 0px"}).observe(trilho);
+    }, {rootMargin:convite ? "130% 0px" : "10% 0px"}).observe(trilho);
   } else {
     perto = true;
     preparar();
@@ -171,4 +173,4 @@
   addEventListener("scroll", solicitar, {passive:true});
   addEventListener("resize", solicitar);
   new ResizeObserver(solicitar).observe(trilho);
-})();
+});

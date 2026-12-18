@@ -51,6 +51,7 @@ alternar(false);
 // A mancha usa ruído em várias escalas, calculado uma vez numa tela pequena.
 function aquarela(retrato) {
   const tela = document.createElement("canvas");
+  tela.setAttribute("aria-hidden","true");
   const w = tela.width = 256, h = tela.height = 320;
   const ctx = tela.getContext("2d");
   if (!ctx) return () => {};
@@ -92,7 +93,7 @@ const apresentacao = document.querySelector("#sobre .copy");
 const blocos = [...apresentacao.children];
 function revelarTexto() {
   // Medir a posição original, sem incluir o deslocamento animado.
-  const topo = apresentacao.getBoundingClientRect().top;
+  const topo = apresentacao.parentElement.getBoundingClientRect().top;
   const altura = innerHeight;
   const faixa = Math.min(180,altura*.22);
   const progresso = blocos.map((bloco,i) => {

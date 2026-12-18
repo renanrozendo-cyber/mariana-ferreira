@@ -1,18 +1,18 @@
-#cafe {
+.cena-rolagem {
   --retrato: min(76svh, 72vw);
   --topo: calc((100svh - var(--retrato)) / 2);
   padding-block: var(--topo);
 }
 #cafe .copy .action { margin-top: 28px }
 #cafe .split { align-items: center }
-#cafe .retrato-motion {
+.cena-rolagem .retrato-motion {
   position: relative;
   margin-inline: auto;
   height: var(--retrato);
   aspect-ratio: 9/16;
   background: var(--p-surface);
 }
-#cafe .retrato-motion :is(img,video,canvas) {
+.cena-rolagem .retrato-motion :is(img,video,canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,9 +21,9 @@
   transform: none;
   display: block;
 }
-#cafe :is(video,canvas) { opacity: 0; transition: opacity .22s }
-#cafe .pronto video, #cafe .sequencia canvas { opacity: 1 }
-#cafe .ativar-cafe:not([hidden]) {
+.cena-rolagem :is(video,canvas:first-of-type) { opacity: 0; transition: opacity .22s }
+.cena-rolagem .pronto video, .cena-rolagem .sequencia canvas:first-of-type { opacity: 1 }
+.cena-rolagem .ativar-cafe:not([hidden]) {
   position:absolute; bottom:14px; right:14px; background:var(--ink);
   color:var(--paper); font-size:15px; padding:0 16px; border-radius:30px;
 }
@@ -58,18 +58,19 @@
 .convite-3d em { top: 26.8%; font-size: 17cqw; font-weight: 400; color: #00605c }
 #cafe.com-movimento .convite-3d:not(.revelando) { visibility: hidden }
 @media (max-width: 740px) {
-  #cafe { --retrato: min(78svh, 158vw); padding-top: 64px }
+  .cena-rolagem { --retrato: min(78svh, 158vw); padding-top: 64px }
 }
-#cafe.com-movimento .trilho-cafe { height: calc(var(--retrato) + 100svh) }
+.cena-rolagem.com-movimento .trilho-cafe { height: calc(var(--retrato) + var(--percurso,100svh)) }
+#sobre { --percurso: 80svh }
 @media (max-width:740px) {
   #cafe .copy { display:contents }
   #cafe .split { gap:0 }
   #cafe .trilho-cafe { margin-top:28px }
   #cafe .copy .action { order:1 }
 }
-#cafe.com-movimento .retrato-motion { position: sticky; top: var(--topo) }
+.cena-rolagem.com-movimento .retrato-motion { position: sticky; top: var(--topo) }
 @media (min-width: 741px) {
-  #cafe.com-movimento .copy {
+  .cena-rolagem.com-movimento .copy {
     position: sticky;
     top: var(--topo);
     align-self: start;

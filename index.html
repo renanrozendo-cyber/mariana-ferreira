@@ -29,13 +29,13 @@
   </script>
   <link rel="icon" href="assets/borboleta.svg">
   <link rel="preload" href="assets/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="estilo.css?v=55">
+  <link rel="stylesheet" href="estilo.css?v=56">
   <link rel="stylesheet" href="cinema.css?v=54">
-  <link rel="stylesheet" href="cafe.css?v=51">
-  <script defer src="site.js?v=55"></script>
+  <link rel="stylesheet" href="cafe.css?v=56">
+  <script defer src="site.js?v=56"></script>
   <script defer src="cinema.js?v=54"></script>
   <script defer src="voo.js?v=54"></script>
-  <script defer src="cafe.js?v=54"></script>
+  <script defer src="cafe.js?v=56"></script>
 </head>
 <body>
   <!-- Serviço: olive-on-bone, Newsreader/Hanken, split fotográfico ampliado, navegação direta, surface-pairs, solid, footer-dark, close-photo. -->
@@ -74,7 +74,7 @@
         </div>
       </div>
     </section>
-    <section id="sobre" class="panel">
+    <section id="sobre" class="panel cena-rolagem">
       <div class="wrap split">
         <div class="copy">
           <p class="eyebrow">Sobre mim</p>
@@ -83,7 +83,14 @@
           <p>Às vezes, ao contar uma lembrança, você nota um aperto na garganta. Podemos parar ali e explorar o que acontece naquele momento, no seu tempo.</p>
           <a class="textlink" href="#terapia">Conheça a psicoterapia <svg aria-hidden="true"><use href="#seta"/></svg></a>
         </div>
-        <figure data-moment="picture-develops"><img src="assets/mariana.webp" srcset="assets/mariana-sm.webp 720w, assets/mariana.webp 1128w" sizes="(max-width: 740px) 89vw, 45vw" width="1128" height="1594" loading="lazy" alt="Mariana Ferreira sorrindo com uma prancheta nas mãos"></figure>
+        <div class="trilho-cafe">
+          <figure class="retrato-motion">
+            <img src="assets/sobre/inicio.webp" width="720" height="1280" loading="lazy" alt="Mariana Ferreira de blazer branco, com uma prancheta nas mãos">
+            <video data-src="assets/sobre/olhar.mp4" data-fps="24" width="576" height="1024" muted playsinline preload="none" aria-hidden="true"></video>
+            <canvas width="432" height="768" aria-hidden="true"></canvas>
+            <button type="button" class="ativar-cafe" hidden>Animar ao rolar</button>
+          </figure>
+        </div>
       </div>
     </section>
     <section id="terapia" aria-labelledby="temas">
@@ -138,7 +145,7 @@
         </div>
       </div>
     </section>
-    <section id="cafe" class="panel">
+    <section id="cafe" class="panel cena-rolagem">
       <div class="wrap split">
         <div class="copy">
           <p class="eyebrow">Convite</p>
@@ -149,7 +156,7 @@
         <div class="trilho-cafe">
           <figure class="retrato-motion">
             <img src="assets/cafe/retrato.webp" width="720" height="1280" loading="lazy" alt="Mariana Roldão Ferreira oferecendo uma xícara de café">
-            <video data-src="assets/cafe/gesto.mp4" width="576" height="1024" muted playsinline preload="none" aria-hidden="true"></video>
+            <video data-src="assets/cafe/gesto.mp4" data-fps="48" width="576" height="1024" muted playsinline preload="none" aria-hidden="true"></video>
             <canvas width="432" height="768" aria-hidden="true"></canvas>
             <div class="convite-3d" role="img" aria-label="Vamos tomar um café?">
               <span>Vamos</span> <span>tomar um</span> <em>café?</em>

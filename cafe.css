@@ -28,6 +28,35 @@
   color:var(--paper); font-size:15px; padding:0 16px; border-radius:30px;
 }
 #cafe .ativar-cafe[hidden] { display:none }
+.convite-3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: inline-size;
+  perspective: calc(var(--retrato) * .85);
+  perspective-origin: 48% 26%;
+  font-family: var(--font-display);
+  color: #16423f;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.convite-3d > * {
+  position: absolute;
+  left: 3%;
+  width: 42%;
+  white-space: nowrap;
+  font-size: calc(var(--retrato) * .06);
+  font-weight: 440;
+  letter-spacing: -.045em;
+  transform-origin: right center;
+  backface-visibility: hidden;
+  text-shadow: 0 1px 0 #fff7, 0 .08em .2em #16383222;
+}
+.convite-3d span:first-child { top: 14.8%; font-size: 11.8cqw }
+.convite-3d span:nth-child(2) { top: 21.3%; font-size: 9.4cqw }
+.convite-3d em { top: 26.8%; font-size: 17cqw; font-weight: 400; color: #00605c }
+#cafe.com-movimento .convite-3d:not(.revelando) { visibility: hidden }
 @media (max-width: 740px) {
   #cafe { --retrato: min(78svh, 158vw); padding-top: 64px }
 }

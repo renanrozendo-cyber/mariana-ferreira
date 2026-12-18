@@ -28,30 +28,32 @@
     const inicio = [0,a.left+a.width/2,a.top+scrollY+a.height/2,a.width];
     const pouso = [fim,b.left+b.width/2,b.top+scrollY-fim+b.height/2,b.width];
     const trecho = duvidas - terapia - h;
-    // Posições em pixels de rolagem. Nas telas estreitas, o voo acompanha as margens.
+    // As curvas partem da esquerda e se abrem nos espaços livres das fotos.
     const pontos = [
-      [sobre*.085, w*.26, h*.14],
-      [sobre*.22, w*.67, h*.13],
-      [sobre*.44, w*.91, h*.28],
-      [sobre*.67, w-margem, h*.56],
-      [sobre, w-margem, h*.30],
-      [misturar(sobre,terapia,.44), w-margem, h*.65],
-      [terapia-h*.22, w*.84, h*.46],
-      [terapia, w*.72, h*.23],
-      [terapia+trecho*.17, w*.36, h*.19],
-      [terapia+trecho*.31, w*.09, h*.31],
+      [sobre*.085, margem, h*.16],
+      [sobre*.22, w*.24, h*.29],
+      [sobre*.44, margem, h*.50],
+      [sobre*.67, w*.20, h*.62],
+      [sobre, w*.13, h*.32],
+      [misturar(sobre,terapia,.44), w*.34, h*.63],
+      [terapia-h*.22, w*.16, h*.43],
+      [terapia, w*.22, h*.24],
+      [terapia+trecho*.17, w*.33, h*.20],
+      [terapia+trecho*.31, w*.09, h*.34],
       [terapia+trecho*.43, margem, h*.57],
-      [terapia+trecho*.55, w*.24, h*.74],
-      [terapia+trecho*.69, w*.69, h*.79],
-      [terapia+trecho*.82, w*.91, h*.67],
-      [terapia+trecho, w-margem, h*.32],
-      [duvidas-h*.65, w*.73, h*.21],
-      [duvidas-h*.42, w*.28, h*.39],
+      [terapia+trecho*.55, w*.25, h*.71],
+      [terapia+trecho*.69, w*.34, h*.75],
+      [terapia+trecho*.82, w*.12, h*.64],
+      [terapia+trecho, margem, h*.32],
+      [duvidas-h*.65, w*.26, h*.21],
+      [duvidas-h*.42, w*.14, h*.39],
       [duvidas, margem, h*.26],
-      [misturar(duvidas,contato,.55), margem, h*.61],
+      [misturar(duvidas,contato,.28), w*.13, h*.56],
+      [misturar(duvidas,contato,.55), margem, h*.34],
+      [misturar(duvidas,contato,.79), w*.11, h*.64],
       [contato-h*.16, margem, h*.46],
       [contato, margem, h*.29],
-      [misturar(contato,fim,.66), margem, h*.71],
+      [misturar(contato,fim,.66), w*.15, h*.61],
       [fim-35, Math.max(margem,pouso[1]-24), pouso[2]-50]
     ];
     percurso = [inicio];
@@ -82,7 +84,36 @@
     ritmo = 0;
     ultimo = null;
   }
-  const protegidos = document.querySelectorAll("p,h1,h2,h3,a:not(.brand),button,summary,label,textarea,.atalhos,.retrato-motion");
+  const protegidos = [...document.querySelectorAll(
+    "p,h1,h2:not(#temas),h3,a:not(.brand,.skip-link),button,summary,label,textarea,address,.brand span,.assinatura span,.retrato-motion"
+  )];
+  // O título dos temas ocupa a tela inteira, mas só o texto central é obstáculo.
+  const titulo = document.createRange();
+  titulo.selectNodeContents(document.querySelector("#temas"));
+  protegidos.push(titulo);
+  const barra = document.querySelector(".atalhos");
+
+  function contornar(x,y,tamanho,giro) {
+    const w = document.documentElement.clientWidth;
+    const teto = barra.getBoundingClientRect();
+    const faixa = teto.width >= w*.9 ? teto.top : innerHeight;
+    const angulo = Math.abs(giro)*Math.PI/180;
+    const raio = (Math.cos(angulo)+47/56*Math.sin(angulo))/2;
+    const folga = tamanho*.66+3;
+    y = Math.max(folga,Math.min(y,faixa-folga));
+    let limite = w;
+    for (const el of protegidos) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.left >= limite) continue;
+      const distancia = Math.max(r.top-y,y-r.bottom,0);
+      // Aproximação progressiva antes de alcançar a linha, também na volta.
+      const livre = Math.max(0,distancia-folga);
+      limite = Math.min(limite,r.left+livre*livre/Math.max(140,w*.25));
+    }
+    const largura = Math.min(tamanho,Math.max(12,limite-3)/(2*raio));
+    const meio = largura*raio;
+    return [Math.max(meio,Math.min(x,limite-meio-3)),y,largura];
+  }
   function desenhar(tempo) {
     frame = null;
     if (reduzir.matches || !fim) return pousar();
@@ -100,22 +131,13 @@
     const giro = Math.tanh((proximo-x)*delta/90)*26*voo;
     const altura = y + Math.sin(fase*.5)*ritmo*voo*7;
     const dobra = voo*ritmo*(34-32*Math.cos(fase));
-    const claro = atual+altura;
+    const [cx,cy,largura] = contornar(x,altura,tam*(1-.12*ritmo),giro);
+    const claro = scrollY+cy;
     borboleta.classList.toggle("turquesa",
       (claro>=sobre && claro<terapia) || (claro>=duvidas && fim-atual>48));
     borboleta.hidden = false;
     document.body.classList.add("em-voo");
-    const escala = tam*(1-.12*ritmo);
-    const raio = escala*.68;
-    const conflito = Array.prototype.some.call(protegidos,el => {
-      const r = el.getBoundingClientRect();
-      return r.width && altura > r.top-raio && altura < r.bottom+raio && x > r.left-raio && x < r.right+raio;
-    });
-    const borda = document.documentElement.clientWidth*.026;
-    const margem = Math.min(x,document.documentElement.clientWidth-x);
-    const largura = conflito ? Math.min(escala,borda*1.32) : escala;
-    borboleta.style.opacity = conflito && margem > borda*1.4 ? "0" : "1";
-    borboleta.style.transform = `translate3d(${x-28}px,${altura-23.5}px,0) rotate(${giro}deg) scale(${largura/56})`;
+    borboleta.style.transform = `translate3d(${cx-28}px,${cy-23.5}px,0) rotate(${giro}deg) scale(${largura/56})`;
     esquerda.style.transform = `rotateY(${dobra}deg)`;
     direita.style.transform = `rotateY(${-dobra}deg)`;
     if (atual!==alvo || ritmo>.005) pedir();

@@ -171,7 +171,6 @@ body:not(:has(header.open)).em-voo :is(.brand,.assinatura) img{opacity:0}
 .panel .action:focus-visible,.hero .action:focus-visible{
   outline:3px solid #15291f;outline-offset:3px;box-shadow:0 0 0 8px #fff9ec
 }
-.borboleta{transition:opacity .14s}
 .panel .action{max-width:100%}
 @media(min-width:741px) and (max-width:920px){
   #cafe .action{padding-inline:14px;gap:10px;font-size:15px}

@@ -88,6 +88,26 @@ const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
 const abertura = document.querySelector("#inicio");
 const planos = [...document.querySelectorAll(".landscape")];
 const retrato = document.querySelector("#sobre figure");
+const apresentacao = document.querySelector("#sobre .copy");
+const blocos = [...apresentacao.children];
+function revelarTexto() {
+  // Medir a posição original, sem incluir o deslocamento animado.
+  const topo = apresentacao.getBoundingClientRect().top;
+  const altura = innerHeight;
+  const faixa = Math.min(180,altura*.22);
+  const progresso = blocos.map((bloco,i) => {
+    const entrada = topo + bloco.offsetTop;
+    const inicio = altura*.94 - i*altura*.018;
+    const t = Math.max(0,Math.min(1,(inicio-entrada)/faixa));
+    return t*t*(3-2*t);
+  });
+  blocos.forEach((bloco,i) => {
+    const valor = progresso[i].toFixed(3);
+    if (bloco.style.getPropertyValue("--entrada-sobre")===valor) return;
+    bloco.style.setProperty("--entrada-sobre",valor);
+    bloco.classList.toggle("aguardando",progresso[i]<.2);
+  });
+}
 let revelar, quadro;
 function animar() {
   quadro = null;
@@ -99,6 +119,7 @@ function animar() {
   const altura = abertura.offsetHeight;
   const distancia = Math.min(altura, Math.max(0, -abertura.getBoundingClientRect().top));
   const topo = retrato.getBoundingClientRect().top;
+  revelarTexto();
   if (distancia < altura) planos.forEach((plano,i) => {
     const y = distancia * [.32,.18,.035][i];
     const zoom = 1 + distancia/altura * [.08,.14,.23][i];
@@ -112,6 +133,8 @@ function atualizar() {
 }
 addEventListener("scroll",atualizar,{passive:true});
 addEventListener("resize",atualizar);
+addEventListener("pageshow",atualizar);
+new ResizeObserver(atualizar).observe(apresentacao);
 reduzir.addEventListener("change",atualizar);
 atualizar();
 

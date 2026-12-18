@@ -1,20 +1,25 @@
-/* Convite para um café: retrato que se revela e animação que toca uma vez ao entrar na tela. */
-#cafe .split figure{height:auto;aspect-ratio:9/16;max-height:82svh}
-#cafe .copy .action{margin-top:28px}
-.retrato-motion{margin:0;position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#dedbd6;isolation:isolate;border-radius:var(--r-lg,0)}
-.retrato-motion img,.retrato-motion video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.retrato-motion video{opacity:0;transition:opacity .75s ease}
-.retrato-motion [data-pausa]{
-  position:absolute;z-index:2;bottom:14px;right:14px;min-height:44px;
-  border:1px solid #fff8;border-radius:100px;padding:0 16px;
-  background:#25221edb;color:white;font:500 13px var(--font-text)
+/* Convite para um café: retrato em 9:16 sem corte, vídeo que avança conforme a rolagem. */
+#cafe .split figure{
+  height:76svh;
+  width:auto;
+  aspect-ratio:9/16;
+  justify-self:end;
+  align-self:start;
+  max-height:none;
 }
-.retrato-motion [data-pausa]:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.retrato-motion [hidden]{display:none}
-.retrato-motion.tocando video,.retrato-motion.tem-video video{opacity:1}
-.retrato-motion.preparado img{opacity:.3;transform:translateY(12px) scale(1.025)}
-.retrato-motion.visivel img{opacity:1;transform:none;transition:opacity .9s ease,transform 1.12s cubic-bezier(.18,.72,.28,1)}
+#cafe .copy .action{margin-top:28px}
+.retrato-motion{
+  margin:0;position:relative;overflow:hidden;background:#dedbd6;
+  isolation:isolate;border-radius:var(--r-lg,0)
+}
+.retrato-motion img,.retrato-motion video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block
+}
+.retrato-motion video{opacity:0;transition:opacity .4s ease}
+.retrato-motion.pronto video{opacity:1}
 @media (prefers-reduced-motion:reduce){
-  .retrato-motion video,.retrato-motion [data-pausa]{display:none}
-  .retrato-motion img{opacity:1!important;transform:none!important;transition:none!important}
+  .retrato-motion video{display:none}
+}
+@media (max-width:740px){
+  #cafe .split figure{justify-self:stretch;width:100%;height:auto;max-height:82svh}
 }

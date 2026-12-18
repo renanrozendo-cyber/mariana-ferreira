@@ -109,12 +109,44 @@ addEventListener("resize",atualizar);
 reduzir.addEventListener("change",atualizar);
 atualizar();
 
-// Ruído filtrado com modulação lenta simula o vai e vem das ondas.
+// Trilha em ré maior pentatônica com ondas suaves e entrada gradual.
 const som = document.querySelector("#som");
-let audio, volume, pausa;
+const Contexto = window.AudioContext || window.webkitAudioContext;
+let audio, volume, pausa, silencioso = false;
+try { silencioso = localStorage.getItem("mariana.silencio") === "1"; } catch {}
+
+function melodia() {
+  // A cauda das últimas notas volta ao início para não haver corte na repetição.
+  const taxa = 22050;
+  const buffer = audio.createBuffer(1, 64 * taxa, taxa);
+  const dados = buffer.getChannelData(0);
+  const notas = [293.66,440,493.88,369.99,329.63,440,587.33,493.88,
+                 369.99,293.66,329.63,440,493.88,587.33,440,329.63];
+  function nota(inicio, hz, ganho, ataque, duracao) {
+    const offset = Math.round(inicio * taxa);
+    const passo = 2 * Math.PI * hz / taxa;
+    for (let i = 0; i < duracao * taxa; i++) {
+      const t = i / taxa;
+      const envelope = (1-Math.exp(-t/ataque)) * (1-t/duracao)**3;
+      const fase = passo*i;
+      const timbre = Math.sin(fase) + .23*Math.sin(fase*1.002)
+                   + .12*Math.sin(fase*2.001)*Math.exp(-t);
+      dados[(offset+i)%dados.length] += ganho*envelope*timbre;
+    }
+  }
+  notas.forEach((hz,i) => nota(i*4+[0,.5,0,-.25][i%4],hz,.29,.16,11));
+  [146.83,110,123.47,146.83,110,123.47,146.83,110].forEach((hz,i) => {
+    nota(i*8,hz,.22,1.5,21);
+    nota(i*8+.5,hz*1.5,.13,1.8,20);
+  });
+  const musica = audio.createBufferSource();
+  musica.buffer = buffer;
+  musica.loop = true;
+  musica.connect(volume);
+  musica.start();
+}
 function ondas() {
-  audio = new AudioContext();
-  const buffer = audio.createBuffer(2, audio.sampleRate * 12, audio.sampleRate);
+  const buffer = audio.createBuffer(2, 22050 * 12, 22050);
   for (let i = 0; i < 2; i++) {
     const canal = buffer.getChannelData(i);
     for (let j = 0; j < canal.length; j++) canal[j] = Math.random() * 2 - 1;
@@ -123,24 +155,61 @@ function ondas() {
   fonte.buffer = buffer;
   fonte.loop = true;
   const filtro = audio.createBiquadFilter();
-  filtro.frequency.value = 640;
+  filtro.frequency.value = 440;
   const ciclo = audio.createOscillator();
-  ciclo.frequency.value = .105;
+  ciclo.frequency.value = .08;
   const profundidade = audio.createGain();
-  profundidade.gain.value = 440;
+  profundidade.gain.value = 210;
   ciclo.connect(profundidade).connect(filtro.frequency);
-  volume = audio.createGain();
-  volume.gain.value = 0;
-  fonte.connect(filtro).connect(volume).connect(audio.destination);
+  const fundo = audio.createGain();
+  fundo.gain.value = .19;
+  fonte.connect(filtro).connect(fundo).connect(volume);
   ciclo.start();
   fonte.start();
 }
-som.onclick = () => {
-  if (!audio) ondas();
-  const ligado = som.getAttribute("aria-pressed") !== "true";
-  clearTimeout(pausa);
-  if (ligado) audio.resume();
-  else pausa = setTimeout(() => audio.suspend(), 700);
-  volume.gain.setTargetAtTime(ligado ? .32 : 0, audio.currentTime, ligado ? .6 : .1);
+function estadoSom() {
+  const ligado = !silencioso && audio?.state === "running";
   som.setAttribute("aria-pressed", String(ligado));
+  som.title = ligado ? "Silenciar som zen" : "Ativar som zen";
+  if (ligado && !volume) {
+    volume = audio.createGain();
+    volume.gain.value = 0;
+    volume.connect(audio.destination);
+    melodia();
+    ondas();
+    volume.gain.setTargetAtTime(.26,audio.currentTime,.8);
+  }
+}
+function tocar() {
+  if (silencioso || !Contexto) return;
+  clearTimeout(pausa);
+  try {
+    if (!audio) {
+      audio = new Contexto();
+      audio.onstatechange = estadoSom;
+    }
+    if (volume) volume.gain.setTargetAtTime(.26,audio.currentTime,.6);
+    if (audio.state !== "running") audio.resume().then(estadoSom,estadoSom);
+    estadoSom();
+  } catch { estadoSom(); }
+}
+som.onclick = () => {
+  silencioso = som.getAttribute("aria-pressed") === "true";
+  try { localStorage.setItem("mariana.silencio",silencioso ? "1" : "0"); } catch {}
+  if (!silencioso) return tocar();
+  volume.gain.setTargetAtTime(0,audio.currentTime,.08);
+  pausa = setTimeout(() => audio.suspend(),550);
+  estadoSom();
 };
+// Alguns navegadores só liberam o contexto durante uma ação do visitante.
+function liberarSom(evento) {
+  if (som.contains(evento.target) || evento.repeat || audio?.state === "running") return;
+  tocar();
+}
+if (Contexto) {
+  som.lastChild.textContent = "Som zen";
+  for (const tipo of ["click","touchend","keydown"]) {
+    document.addEventListener(tipo,liberarSom,{passive:true});
+  }
+  tocar();
+} else som.hidden = true;

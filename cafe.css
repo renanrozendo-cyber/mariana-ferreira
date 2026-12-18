@@ -12,7 +12,7 @@
   aspect-ratio: 9/16;
   background: var(--p-surface);
 }
-#cafe .retrato-motion :is(img,video) {
+#cafe .retrato-motion :is(img,video,canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,22 +21,22 @@
   transform: none;
   display: block;
 }
-#cafe video { opacity: 0; transition: opacity .22s }
-#cafe .pronto video { opacity: 1 }
+#cafe :is(video,canvas) { opacity: 0; transition: opacity .22s }
+#cafe .pronto video, #cafe .sequencia canvas { opacity: 1 }
+#cafe .ativar-cafe:not([hidden]) {
+  position:absolute; bottom:14px; right:14px; background:var(--ink);
+  color:var(--paper); font-size:15px; padding:0 16px; border-radius:30px;
+}
+#cafe .ativar-cafe[hidden] { display:none }
 @media (max-width: 740px) {
   #cafe { --retrato: min(78svh, 158vw); padding-top: 64px }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #cafe.com-movimento .trilho-cafe { height: calc(var(--retrato) + 135svh) }
-  #cafe.com-movimento .retrato-motion { position: sticky; top: var(--topo) }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 741px) {
+#cafe.com-movimento .trilho-cafe { height: calc(var(--retrato) + 135svh) }
+#cafe.com-movimento .retrato-motion { position: sticky; top: var(--topo) }
+@media (min-width: 741px) {
   #cafe.com-movimento .copy {
     position: sticky;
     top: var(--topo);
     align-self: start;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  #cafe .retrato-motion video { display: none }
 }

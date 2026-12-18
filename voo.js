@@ -48,7 +48,7 @@
       [duvidas-h*.65, w*.73, h*.21],
       [duvidas-h*.42, w*.28, h*.39],
       [duvidas, margem, h*.26],
-      [misturar(duvidas,contato,.55), pequeno ? margem : w*.22, h*.61],
+      [misturar(duvidas,contato,.55), margem, h*.61],
       [contato-h*.16, margem, h*.46],
       [contato, margem, h*.29],
       [misturar(contato,fim,.66), margem, h*.71],
@@ -82,6 +82,7 @@
     ritmo = 0;
     ultimo = null;
   }
+  const protegidos = document.querySelectorAll("p,h1,h2,h3,a:not(.brand),button,summary,label,textarea,.atalhos,.retrato-motion");
   function desenhar(tempo) {
     frame = null;
     if (reduzir.matches || !fim) return pousar();
@@ -93,7 +94,7 @@
     if (atual===0 || atual===fim) return pousar();
     const voo = limitar(Math.min(atual,fim-atual)/55);
     ritmo = misturar(ritmo,limitar(Math.abs(delta)/30),1-Math.exp(-dt/90));
-    fase += dt*(.016+.012*ritmo);
+    fase += dt*(.016+.012*ritmo+.002*Math.sin(tempo/340));
     const [x,y,tam] = posicao(atual);
     const [proximo] = posicao(Math.min(fim,atual+5));
     const giro = Math.tanh((proximo-x)*delta/90)*26*voo;
@@ -104,7 +105,17 @@
       (claro>=sobre && claro<terapia) || (claro>=duvidas && fim-atual>48));
     borboleta.hidden = false;
     document.body.classList.add("em-voo");
-    borboleta.style.transform = `translate3d(${x-28}px,${altura-23.5}px,0) rotate(${giro}deg) scale(${tam/56})`;
+    const escala = tam*(1-.12*ritmo);
+    const raio = escala*.68;
+    const conflito = Array.prototype.some.call(protegidos,el => {
+      const r = el.getBoundingClientRect();
+      return r.width && altura > r.top-raio && altura < r.bottom+raio && x > r.left-raio && x < r.right+raio;
+    });
+    const borda = document.documentElement.clientWidth*.026;
+    const margem = Math.min(x,document.documentElement.clientWidth-x);
+    const largura = conflito ? Math.min(escala,borda*1.32) : escala;
+    borboleta.style.opacity = conflito && margem > borda*1.4 ? "0" : "1";
+    borboleta.style.transform = `translate3d(${x-28}px,${altura-23.5}px,0) rotate(${giro}deg) scale(${largura/56})`;
     esquerda.style.transform = `rotateY(${dobra}deg)`;
     direita.style.transform = `rotateY(${-dobra}deg)`;
     if (atual!==alvo || ritmo>.005) pedir();

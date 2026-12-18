@@ -60,7 +60,13 @@
 @media (max-width: 740px) {
   #cafe { --retrato: min(78svh, 158vw); padding-top: 64px }
 }
-#cafe.com-movimento .trilho-cafe { height: calc(var(--retrato) + 135svh) }
+#cafe.com-movimento .trilho-cafe { height: calc(var(--retrato) + 100svh) }
+@media (max-width:740px) {
+  #cafe .copy { display:contents }
+  #cafe .split { gap:0 }
+  #cafe .trilho-cafe { margin-top:28px }
+  #cafe .copy .action { order:1 }
+}
 #cafe.com-movimento .retrato-motion { position: sticky; top: var(--topo) }
 @media (min-width: 741px) {
   #cafe.com-movimento .copy {

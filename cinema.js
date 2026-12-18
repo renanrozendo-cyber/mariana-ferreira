@@ -24,10 +24,7 @@
       trilha.append(path);
       return path;
     });
-    const leitura = document.createElement("span");
-    leitura.className = "leitura";
-    leitura.setAttribute("aria-hidden","true");
-    pai.append(trilha,leitura);
+    pai.append(trilha);
     let ultimo;
     return t => {
       if (t === ultimo) return;
@@ -36,8 +33,6 @@
         linha.style.strokeDashoffset = -t*(250+i*130);
         linha.setAttribute("transform",`translate(${t*(i%2?75:-80)} ${t*(20+i*34)})`);
       });
-      leitura.textContent = `${(t*100).toFixed(1).padStart(5,"0")}%`;
-      leitura.style.transform = `translateY(${-42*t}px)`;
     };
   }
   const inicio = trilhas(capa,true);

@@ -1,40 +1,42 @@
-// Configure com DDI, DDD e número, somente dígitos.
-const whatsapp = "5544998605053";
+const direto = document.querySelector("#direto");
+document.querySelectorAll("[data-direto]").forEach(a => a.href = direto.href);
 const mensagem = document.querySelector("#mensagem");
 const enviar = document.querySelector("#enviar");
 const aviso = document.querySelector("#status");
-if (whatsapp) enviar.querySelector("span").textContent = "Abrir no WhatsApp";
+enviar.hidden = false;
 mensagem.oninput = () => aviso.textContent = "";
-enviar.onclick = async () => {
+enviar.onclick = () => {
   const texto = mensagem.value.trim();
   if (!texto) {
     aviso.textContent = "Escreva sua mensagem antes de continuar.";
     mensagem.focus();
     return;
   }
-  if (whatsapp) {
-    location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`;
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(texto);
-    aviso.textContent = "Mensagem copiada. Cole na conversa com Mariana para enviar.";
-  } catch {
-    mensagem.select();
-    aviso.textContent = "Use a opção Copiar do seu dispositivo para copiar o texto selecionado.";
-  }
+  const url = new URL(direto.href);
+  url.searchParams.set("text",texto);
+  location.href = url.href;
 };
 
 const menu = document.querySelector(".menu");
 const header = document.querySelector("header");
+const atalhos = document.querySelector(".atalhos");
+const primeiro = header.querySelector("nav a");
+const fundo = document.querySelectorAll("main,footer,.atalhos,.brand,.skip-link");
 function alternar(aberto) {
+  fundo.forEach(el => el.inert = aberto);
   header.classList.toggle("open", aberto);
   menu.setAttribute("aria-expanded", String(aberto));
   menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  if (aberto) primeiro.focus({preventScroll:true});
 }
 menu.onclick = () => alternar(!header.classList.contains("open"));
 header.querySelectorAll("a").forEach(a => a.onclick = () => alternar(false));
 document.addEventListener("keydown", e => {
+  if (e.key === "Tab" && header.classList.contains("open") &&
+      document.activeElement === (e.shiftKey ? primeiro : menu)) {
+    e.preventDefault();
+    (e.shiftKey ? menu : primeiro).focus();
+  }
   if (e.key === "Escape" && header.classList.contains("open")) {
     alternar(false);
     menu.focus();
@@ -112,8 +114,15 @@ atualizar();
 // Trilha em ré maior pentatônica, vento contínuo e brisa que responde à rolagem.
 const som = document.querySelector("#som");
 const Contexto = window.AudioContext || window.webkitAudioContext;
-let audio, volume, pausa, silencioso = false;
-try { silencioso = localStorage.getItem("mariana.silencio") === "1"; } catch {}
+let audio, volume, pausa, silencioso = true;
+const controle = document.querySelector("#volume");
+controle.oninput = () => volume?.gain.setTargetAtTime(controle.valueAsNumber,audio.currentTime,.05);
+atalhos.hidden = false;
+const observar = new IntersectionObserver(entradas => {
+  for (const item of entradas) atalhos.classList.toggle(item.target.id,item.isIntersecting);
+});
+observar.observe(document.querySelector("#inicio"));
+observar.observe(document.querySelector("#contato"));
 
 function melodia() {
   // A cauda das últimas notas volta ao início para não haver corte na repetição.
@@ -207,6 +216,7 @@ function nivelVento() {
 }
 let ultimoY = scrollY, ultimoInstante = 0;
 function brisaAoRolar() {
+  if (silencioso || audio?.state !== "running") return;
   const agora = performance.now();
   const deslocamento = Math.abs(scrollY - ultimoY);
   const intervalo = Math.max(16, agora - ultimoInstante);
@@ -218,6 +228,7 @@ function brisaAoRolar() {
 function estadoSom() {
   const ligado = !silencioso && audio?.state === "running";
   som.setAttribute("aria-pressed", String(ligado));
+  som.lastChild.textContent = ligado ? "Silenciar" : "Som";
   som.title = ligado ? "Silenciar som zen" : "Ativar som zen";
   if (ligado && !volume) {
     volume = audio.createGain();
@@ -226,7 +237,7 @@ function estadoSom() {
     melodia();
     ondas();
     vento();
-    volume.gain.setTargetAtTime(.26,audio.currentTime,.8);
+    volume.gain.setTargetAtTime(controle.valueAsNumber,audio.currentTime,.8);
   }
 }
 function tocar() {
@@ -237,29 +248,22 @@ function tocar() {
       audio = new Contexto();
       audio.onstatechange = estadoSom;
     }
-    if (volume) volume.gain.setTargetAtTime(.26,audio.currentTime,.6);
+    if (volume) volume.gain.setTargetAtTime(controle.valueAsNumber,audio.currentTime,.6);
     if (audio.state !== "running") audio.resume().then(estadoSom,estadoSom);
     estadoSom();
   } catch { estadoSom(); }
 }
 som.onclick = () => {
   silencioso = som.getAttribute("aria-pressed") === "true";
-  try { localStorage.setItem("mariana.silencio",silencioso ? "1" : "0"); } catch {}
   if (!silencioso) return tocar();
   volume.gain.setTargetAtTime(0,audio.currentTime,.08);
   pausa = setTimeout(() => audio.suspend(),550);
   estadoSom();
 };
-// Alguns navegadores só liberam o contexto durante uma ação do visitante.
-function liberarSom(evento) {
-  if (som.contains(evento.target) || evento.repeat || audio?.state === "running") return;
-  tocar();
-}
 if (Contexto) {
-  som.lastChild.textContent = "Som zen";
-  for (const tipo of ["click","touchend","keydown"]) {
-    document.addEventListener(tipo,liberarSom,{passive:true});
-  }
   addEventListener("scroll",brisaAoRolar,{passive:true});
-  tocar();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) audio?.suspend();
+    else if (!silencioso) tocar();
+  });
 } else som.hidden = true;

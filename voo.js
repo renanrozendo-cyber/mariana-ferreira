@@ -124,7 +124,7 @@
   }
   function desenhar(tempo) {
     frame = null;
-    if (reduzir.matches || !fim || document.documentElement.clientWidth < 760) return pousar();
+    if (reduzir.matches || !fim) return pousar();
     const dt = ultimo ? Math.min(48,tempo-ultimo) : 16;
     ultimo = tempo;
     const delta = alvo-atual;

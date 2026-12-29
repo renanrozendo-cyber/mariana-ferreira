@@ -38,13 +38,33 @@
   }
   const inicio = trilhas(capa,true);
   const contar = trilhas(palco,false);
+  // Dois planos de pólen, sem animação contínua quando a leitura para.
+  function polen(perto) {
+    const plano = document.createElement("div");
+    plano.className = perto ? "poeira proxima" : "poeira";
+    plano.setAttribute("aria-hidden","true");
+    for (let i=1; i<=(perto ? 11 : 42); i++) {
+      const grao = document.createElement("i");
+      const d = perto ? 5+i%6 : 1+i%3;
+      grao.style.cssText = `left:${42+i*37%59}%;top:${14+i*53%83}%;width:${d}px;height:${d}px;opacity:${perto ? .38 : .4+i%5*.12}`;
+      plano.append(grao);
+    }
+    capa.append(plano);
+    return plano;
+  }
+  const fundo = polen(false), frente = polen(true);
   let quadro, anterior, indice;
   function renderizar() {
     quadro = null;
     if (!movimento.matches) return;
     const {top,height} = sequencia.getBoundingClientRect();
     const t = limitar(-top / (height-palco.offsetHeight));
-    inicio(limitar(-capa.getBoundingClientRect().top/capa.offsetHeight));
+    const avanco = limitar(-capa.getBoundingClientRect().top/capa.offsetHeight);
+    inicio(avanco);
+    if (avanco<1) {
+      fundo.style.transform = `translate3d(${-4*avanco}%,${24*avanco}%,0)`;
+      frente.style.transform = `translate3d(${-21*avanco}%,${-14*avanco}%,0)`;
+    }
     if (t===anterior) return;
     anterior = t;
     contar(t);

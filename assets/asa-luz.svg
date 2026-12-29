@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 152">
+  <defs>
+    <radialGradient id="seda" cx="95%" cy="56%" r="96%">
+      <stop stop-color="#fff2c5"/>
+      <stop offset=".18" stop-color="#efae67"/>
+      <stop offset=".35" stop-color="#b36b49"/>
+      <stop offset=".56" stop-color="#215656"/>
+      <stop offset=".78" stop-color="#0c3539"/>
+      <stop offset="1" stop-color="#07282b"/>
+    </radialGradient>
+    <linearGradient id="ouro" x2=".3" y2="1">
+      <stop stop-color="#fff8d2"/><stop offset=".27" stop-color="#d78a52"/>
+      <stop offset=".51" stop-color="#ffefae"/><stop offset=".75" stop-color="#ac6045"/><stop offset="1" stop-color="#f8cf8b"/>
+    </linearGradient>
+    <path id="perfil" d="M84.6 79.8C85.8 78.6 85.8 77.2 84.4 75.3C78.8 67.4 74.1 60.3 73 48.4C71.4 30.5 61.1 22.6 45 15.7C29.7 9.1 14.7 5.6 13.5 13.2C12.5 19.5 18.4 23.6 19.2 34.7C20.7 53 16.7 67.7 33.4 71.3C16.7 74.5 18.1 85 21.1 102.8C24.4 121.9 20.9 125.1 17.5 133.6C12.1 147.3 34.4 142.4 47.2 134.9C57.3 129 65.5 120.3 72.3 113.4C75.7 110 76.4 107.7 75.5 103.9C74.7 100.7 75.2 99.6 78.4 97.9C81.5 96.3 81.4 94.4 78.1 92.2C82.9 90.3 82.4 88.7 80.5 86.7C78.4 84.3 78.6 82.8 81.1 81.7Z"/>
+    <clipPath id="recorte"><use href="#perfil"/></clipPath>
+  </defs>
+  <path fill="#102e30" stroke="url(#ouro)" stroke-width=".8" d="M76 106C59 124 42 142 22 146C6 150 5 143 13 132C21 120 17 110 15 96C12 78 15 73 29 71C12 69 16 55 13 37C12 25 2 17 6 9C10 0 36 9 52 20C70 33 69 49 76 106Z"/>
+  <use href="#perfil" fill="url(#seda)" stroke="url(#ouro)" stroke-width="1"/>
+  <g clip-path="url(#recorte)">
+    <path fill="#91d6c5" opacity=".45" d="M74 75Q28 39 24 21Q62 34 74 75M67 76Q28 71 24 46Q44 53 67 76M68 85Q24 92 28 113Q50 111 68 85"/>
+    <path fill="#ffc577" opacity=".62" d="M74 67Q62 31 39 20Q67 26 74 67M68 92Q41 121 25 133Q59 125 68 92"/>
+    <g fill="none" stroke="#172e32" stroke-width="1.3">
+      <path d="M83 81Q36 71 13 13M75 79Q26 80 16 58M79 81Q40 86 15 141M76 84Q59 135 38 142M63 90Q35 84 14 98M68 74Q61 35 20 5M56 65L16 40M47 103L16 111"/>
+    </g>
+    <path fill="none" stroke="#ffdea1" stroke-width=".46" d="M83 80Q36 70 13 12M75 78Q26 79 16 57M79 80Q40 85 15 140M76 83Q59 134 38 141M63 89Q35 83 14 97M68 73Q61 34 20 4M56 64L16 39M47 102L16 110M56 88Q28 69 16 87M73 75Q50 34 32 31M54 108L31 138M65 54L58 20"/>
+  </g>
+  <g fill="#ffe4a8">
+    <circle cx="11" cy="11" r="1.7"/><circle cx="14" cy="19" r="1.2"/><circle cx="16" cy="26" r=".8"/>
+    <circle cx="27" cy="36" r="2.5"/><circle cx="32" cy="42" r="1.2"/><circle cx="24" cy="55" r="1.7"/>
+    <circle cx="34" cy="117" r="3"/><circle cx="28" cy="123" r="1.4"/><circle cx="28" cy="101" r="1.8"/>
+    <circle cx="15" cy="141" r="1.5"/><circle cx="18" cy="135" r="1"/><circle cx="30" cy="142" r="1"/>
+  </g>
+</svg>

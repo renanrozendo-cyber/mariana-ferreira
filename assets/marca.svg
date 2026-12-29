@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 54" fill="none" stroke="#fff9eb" stroke-width="1.35" stroke-linejoin="round">
+  <path d="M26 49C10 36 13 17 26 3c13 14 16 33 0 46Z"/>
+  <path id="p" d="M26 49C11 46 4 31 6 13c16 6 23 19 20 36ZM26 49C12 49 3 40 1 27c13 1 23 10 25 22Z"/>
+  <use href="#p" transform="translate(52) scale(-1 1)"/>
+</svg>

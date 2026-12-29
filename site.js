@@ -48,6 +48,27 @@ document.addEventListener("keydown", e => {
 menuMovel.onchange = () => alternar(false);
 alternar(false);
 
+// A seção visível marca o link correspondente no menu.
+const secoes = [...document.querySelectorAll("main > section[id]")];
+const linksMenu = [...navegacao.querySelectorAll('a[href^="#"]')];
+const proporcao = new Map();
+if ("IntersectionObserver" in window) {
+  const vigia = new IntersectionObserver(entradas => {
+    for (const e of entradas) proporcao.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+    let atual = "", maior = 0;
+    for (const s of secoes) {
+      const r = proporcao.get(s.id) || 0;
+      if (r > maior) { maior = r; atual = s.id; }
+    }
+    if (!atual) return;
+    for (const a of linksMenu) {
+      if (a.getAttribute("href") === "#" + atual) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    }
+  }, { threshold: [0.25, 0.5, 0.75] });
+  secoes.forEach(s => vigia.observe(s));
+}
+
 // A mancha usa ruído em várias escalas, calculado uma vez numa tela pequena.
 function aquarela(retrato) {
   const tela = document.createElement("canvas");
@@ -122,9 +143,10 @@ function animar() {
   const topo = retrato.getBoundingClientRect().top;
   revelarTexto();
   if (distancia < altura) planos.forEach((plano,i) => {
-    const y = distancia * [.32,.18,.035][i];
-    const zoom = 1 + distancia/altura * [.08,.14,.23][i];
-    plano.style.transform = `translate3d(0,${y}px,0) scale(${zoom})`;
+    const t = distancia/altura;
+    const y = distancia * [.42,.22,.035][i];
+    const zoom = 1 + t * [.09,.18,.32][i];
+    plano.style.transform = `translate3d(${-t*[1,3,7][i]}%,${y}px,0) scale(${zoom})`;
   });
   if (topo < innerHeight && topo > -retrato.offsetHeight && !revelar) revelar = aquarela(retrato);
   revelar?.(Math.max(0,Math.min(1,(innerHeight-topo)/Math.min(innerHeight*.68,retrato.offsetHeight*.88))));

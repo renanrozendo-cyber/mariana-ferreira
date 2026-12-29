@@ -6,6 +6,8 @@
 .selo{display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .selo:before{content:"";height:1px;width:42px;background:currentColor}
 .tracado,.capitulos{display:none}
+@media(max-width:900px){.poeira.proxima,.poeira i:nth-child(n+15){display:none}}
+@media(prefers-reduced-motion:reduce),print{.poeira{display:none}}
 #terapia{color:var(--paper);background:#232b26;text-align:center}
 #temas{padding:32px 0}
 .cena{
@@ -17,13 +19,15 @@
 .cena img{z-index:-2}
 .cena picture{display:contents}
 .cena:after{
-  content:"";z-index:-1;background:radial-gradient(ellipse at center,#141f1dcc,#16222070 74%),linear-gradient(#13201f55,transparent 35%,#10191580)
+  content:"";z-index:-1;background:radial-gradient(ellipse at center,#0f1917e0,#101b1880 74%),linear-gradient(#101b1a66,transparent 35%,#0d1612b3)
 }
 .cena h3{
-  font:500 clamp(23px,4.3vw,90px)/1.1 var(--font-text);
-  padding:.26em .55em;letter-spacing:-.04em
+  font:400 clamp(38px,5.6vw,108px)/1 var(--font-display);
+  padding:.18em .45em;letter-spacing:-.045em;text-wrap:balance
 }
+.cena h3 em{font-weight:350;font-style:italic;color:#f7dfbc}
 .cena p{max-width:46ch;font-size:clamp(17px,1.5vw,25px);text-wrap:balance;line-height:1.5}
+.cena :is(h3,p){text-shadow:0 1px 22px #08100ecc}
 @media(prefers-reduced-motion:no-preference) and (min-height:480px){
   .tracado{display:block;opacity:.26;color:var(--paper);z-index:1}
   .hero .tracado{z-index:-1;opacity:.24}

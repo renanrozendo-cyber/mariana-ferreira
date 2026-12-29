@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada | Mariana Roldão Ferreira</title>
+  <meta name="description" content="O endereço que você abriu não existe ou mudou de lugar. Volte ao início do site de Mariana Roldão Ferreira, psicóloga em Maringá e online.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#141d1a">
+  <link rel="icon" href="assets/borboleta.svg">
+  <style>
+    @font-face{font-family:Newsreader;src:url("assets/newsreader-latin-wght-normal.woff2");font-weight:200 800;font-display:swap}
+    @font-face{font-family:Newsreader;src:url("assets/newsreader-latin-wght-italic.woff2");font-weight:200 800;font-style:italic;font-display:swap}
+    @font-face{font-family:"Hanken Grotesk";src:url("assets/hanken-grotesk-latin-wght-normal.woff2");font-weight:100 900;font-display:swap}
+    :root{--ink:#38450f;--paper:#fff9ec;--warm:#f7dfbc;--night:#141d1a;--resposta:cubic-bezier(.23,1,.32,1)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{min-height:100%}
+    body{font:400 18px/1.55 "Hanken Grotesk",system-ui,sans-serif;background:var(--night);color:var(--paper);min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    ::selection{background:var(--paper);color:var(--ink)}
+    .pular{position:fixed;top:-200px;left:16px;z-index:9;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:6px;font-weight:600;font-size:15px}
+    .pular:focus{top:16px}
+    .skip-en{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .ceu{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(ellipse 42% 34% at 72% 58%,#ffcf8a66,transparent 70%),
+      radial-gradient(ellipse 30% 26% at 72% 58%,#ffe4b0cc,transparent 62%),
+      linear-gradient(180deg,#0f1716 0%,#1c2721 38%,#4a3f2c 62%,#8a5a35 78%,#2a2f22 100%)}
+    .ceu:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1512d9 0%,#101912a6 46%,transparent 78%)}
+    .sol{position:fixed;left:72%;top:58%;width:min(22vw,180px);aspect-ratio:1;z-index:-1;border-radius:50%;background:radial-gradient(circle,#fff4d6 0%,#ffd995 38%,#ffb35c00 72%);filter:blur(2px);transform:translate(-50%,-50%);animation:respirar 7s ease-in-out infinite alternate}
+    @keyframes respirar{from{opacity:.78;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+    .serra{position:fixed;left:0;right:0;bottom:0;width:100%;height:64svh;z-index:-1;display:block}
+    header,main,footer{position:relative;z-index:1;width:min(87%,1180px);margin-inline:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0;border-bottom:1px solid #fff8eb33}
+    .marca{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+    .marca img{width:50px;height:42px;flex:none;transition:transform 220ms var(--resposta)}
+    .marca b{display:block;font:400 clamp(19px,2vw,25px)/1 Newsreader,Georgia,serif;letter-spacing:-.035em}
+    .marca small{display:block;margin-top:7px;font:500 10px/1 "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+    .voltar{display:inline-flex;align-items:center;min-height:44px;font-size:15px;border-bottom:1px solid transparent;transition:transform 180ms var(--resposta),border-color 180ms var(--resposta)}
+    main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:9svh 0 16svh}
+    main>*{max-width:760px}
+    .selo{display:flex;align-items:center;gap:14px;font:550 11px/1.4 "Hanken Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;max-width:none}
+    .selo:before{content:"";width:42px;height:1px;background:currentColor}
+    h1{margin-top:24px;font:400 clamp(46px,7.6vw,112px)/.97 Newsreader,Georgia,serif;letter-spacing:-.047em;text-wrap:balance}
+    h1 em{font-weight:350;font-style:italic;color:var(--warm)}
+    main p:not(.selo){margin-top:24px;max-width:44ch;font-size:clamp(17px,1.5vw,21px);line-height:1.55;text-wrap:pretty}
+    .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+    .botao{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:56px;padding:0 28px;border-radius:60px;background:var(--paper);color:#272b21;font:550 16px/1 "Hanken Grotesk",sans-serif;transition:transform 140ms var(--resposta),color 220ms var(--resposta)}
+    .botao:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#f6deb5;transform:translateY(101%);transition:transform 420ms var(--resposta)}
+    .botao svg,.link svg{width:17px;height:17px;transition:transform 180ms var(--resposta)}
+    .link{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:600;font-size:16px}
+    .link:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform 220ms var(--resposta)}
+    @media(hover:hover) and (pointer:fine){
+      .botao:hover:before{transform:translateY(0)}
+      .botao:hover svg,.link:hover svg{transform:translate(3px,-3px)}
+      .link:hover:after{transform:scaleX(1)}
+      .voltar:hover{transform:translateX(-3px);border-color:currentColor}
+      .marca:hover img{transform:rotate(-8deg) scale(1.06)}
+      .marca:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    }
+    .botao:active{transform:scale(.97)}
+    footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));border-top:1px solid #fff8eb2e;font-size:13px;color:#fff8ebc9}
+    .borboleta{position:fixed;right:9vw;top:24svh;width:clamp(44px,5.4vw,76px);height:auto;aspect-ratio:180/152;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 10px #0006);animation:voar 9s ease-in-out infinite alternate}
+    @keyframes voar{from{transform:translate3d(0,0,0) rotate(-8deg)}to{transform:translate3d(-5vw,4svh,0) rotate(7deg)}}
+    @media(max-width:740px){
+      .serra{height:52svh}
+      main{padding:7svh 0 12svh}
+      .acoes{align-items:flex-start;flex-direction:column;gap:8px}
+      .botao{width:100%}
+      .borboleta{top:auto;bottom:19svh;right:7vw;width:44px;animation-duration:11s}
+      footer{flex-direction:column}
+    }
+    @media(max-width:560px){
+      .voltar{display:none}
+      .marca b{font-size:18px}
+      .selo{font-size:10px;gap:10px}
+      .selo:before{width:28px}
+    }
+    .saida{position:fixed;inset:0;z-index:10;display:grid;place-items:center;pointer-events:none;visibility:hidden;background:radial-gradient(circle at 50% 44%,#fbf1dc,#ecd9b4 62%,#dcc394);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path 520ms cubic-bezier(.32,.72,0,1)}
+    .saida.ativa{visibility:visible;clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+    .saida svg{width:clamp(52px,6vw,76px);height:auto;aspect-ratio:180/152;opacity:0;transform:scale(.86);transition:opacity 200ms ease 160ms,transform 420ms var(--resposta) 160ms}
+    .saida.ativa svg{opacity:1;transform:scale(1)}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo<span class="skip-en" aria-hidden="true"> skip</span></a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="borboleta" viewBox="0 0 180 152">
+    <g id="asa">
+      <path fill="#c34470" d="M76 106C59 124 42 142 22 146C6 150 5 143 13 132C21 120 17 110 15 96C12 78 15 73 29 71C12 69 16 55 13 37C12 25 2 17 6 9C10 0 36 9 52 20C70 33 69 49 76 106Z"/>
+      <path fill="#008b85" d="M84.6 79.8C85.8 78.6 85.8 77.2 84.4 75.3C78.8 67.4 74.1 60.3 73 48.4C71.4 30.5 61.1 22.6 45 15.7C29.7 9.1 14.7 5.6 13.5 13.2C12.5 19.5 18.4 23.6 19.2 34.7C20.7 53 16.7 67.7 33.4 71.3C16.7 74.5 18.1 85 21.1 102.8C24.4 121.9 20.9 125.1 17.5 133.6C12.1 147.3 34.4 142.4 47.2 134.9C57.3 129 65.5 120.3 72.3 113.4C75.7 110 76.4 107.7 75.5 103.9C74.7 100.7 75.2 99.6 78.4 97.9C81.5 96.3 81.4 94.4 78.1 92.2C82.9 90.3 82.4 88.7 80.5 86.7C78.4 84.3 78.6 82.8 81.1 81.7Z"/>
+    </g>
+    <use href="#asa" transform="translate(180 0) scale(-1 1)"/>
+  </symbol></svg>
+  <div class="ceu" aria-hidden="true"></div>
+  <div class="sol" aria-hidden="true"></div>
+  <svg class="serra" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#1d2820" d="M0 340 L180 260 L330 300 L520 200 L700 285 L860 235 L1040 300 L1200 220 L1440 310 L1440 620 L0 620Z"/>
+    <path fill="#141d17" d="M0 430 L160 360 L340 410 L520 330 L760 420 L960 350 L1180 420 L1440 360 L1440 620 L0 620Z"/>
+    <path fill="#0d1410" d="M0 520 L220 460 L440 510 L680 440 L920 515 L1160 470 L1440 520 L1440 620 L0 620Z"/>
+  </svg>
+  <svg class="borboleta" aria-hidden="true"><use href="#borboleta"/></svg>
+  <header>
+    <a class="marca" href="/" data-inicio>
+      <img src="assets/borboleta-clara.svg" alt="" width="56" height="47">
+      <span><b>Mariana Roldão Ferreira</b><small>Psicóloga · CRP 08/24470</small></span>
+    </a>
+    <a class="voltar" href="/" data-inicio>Voltar ao início</a>
+  </header>
+  <main id="conteudo">
+    <p class="selo">Erro 404 · Página não encontrada</p>
+    <h1>Essa página<br><em>saiu do caminho.</em></h1>
+    <p>O endereço que você abriu não existe ou mudou de lugar. Respire. O espaço para se escutar continua logo ali, a um clique daqui.</p>
+    <div class="acoes">
+      <a class="botao" href="/" data-inicio>Voltar ao início <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="link" href="https://wa.me/5544998605053?text=Ol%C3%A1%2C%20Mariana%21%20Gostaria%20de%20saber%20o%20valor%20e%20os%20hor%C3%A1rios%20para%20uma%20primeira%20sess%C3%A3o." rel="noopener noreferrer">Falar no WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+  </main>
+  <footer>
+    <span>Mariana Roldão Ferreira · Psicóloga · CRP 08/24470</span>
+    <span>Maringá, PR · atendimento online</span>
+  </footer>
+  <div class="saida" aria-hidden="true"><svg><use href="#borboleta"/></svg></div>
+  <script>
+    (function () {
+      var base = location.pathname.indexOf("/mariana-ferreira") === 0 ? "/mariana-ferreira/" : "/";
+      var links = document.querySelectorAll("[data-inicio]");
+      var calmo = matchMedia("(prefers-reduced-motion: reduce)");
+      var saida = document.querySelector(".saida");
+      links.forEach(function (a) { a.setAttribute("href", base); });
+      links.forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          if (calmo.matches || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+          ev.preventDefault();
+          var r = a.getBoundingClientRect();
+          saida.style.setProperty("--x", Math.round(ev.clientX || r.left + r.width / 2) + "px");
+          saida.style.setProperty("--y", Math.round(ev.clientY || r.top + r.height / 2) + "px");
+          saida.classList.add("ativa");
+          setTimeout(function () { location.href = base; }, 470);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

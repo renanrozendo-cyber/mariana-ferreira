@@ -23,8 +23,9 @@
       document.getElementById(id).getBoundingClientRect().top + scrollY);
     const a = origem.getBoundingClientRect(), b = chegada.getBoundingClientRect();
     const pequeno = w < 760;
-    const margem = pequeno ? 17 : w*.033;
     const tamanho = pequeno ? 29 : Math.min(54,w*.038);
+    const margemWrap = document.querySelector(".wrap")?.getBoundingClientRect().left || w*.065;
+    const margem = Math.max(14, Math.min(w*.033, margemWrap - tamanho*.72));
     const inicio = [0,a.left+a.width/2,a.top+scrollY+a.height/2,a.width];
     const pouso = [fim,b.left+b.width/2,b.top+scrollY-fim+b.height/2,b.width];
     const trecho = duvidas - terapia - h;
@@ -118,11 +119,12 @@
     }
     const largura = Math.min(tamanho,Math.max(12,limite-3)/(2*raio));
     const meio = largura*raio;
-    return [Math.max(meio,Math.min(x,limite-meio-3)),y,largura];
+    const piso = meio + 8;
+    return [Math.max(piso,Math.min(x,Math.max(piso,limite-meio-12))),y,largura];
   }
   function desenhar(tempo) {
     frame = null;
-    if (reduzir.matches || !fim) return pousar();
+    if (reduzir.matches || !fim || document.documentElement.clientWidth < 760) return pousar();
     const dt = ultimo ? Math.min(48,tempo-ultimo) : 16;
     ultimo = tempo;
     const delta = alvo-atual;
@@ -138,9 +140,6 @@
     const altura = y + Math.sin(fase*.5)*ritmo*voo*7;
     const dobra = voo*ritmo*(34-32*Math.cos(fase));
     const [cx,cy,largura] = contornar(x,altura,tam*(1-.12*ritmo),giro);
-    const claro = scrollY+cy;
-    borboleta.classList.toggle("turquesa",
-      (claro>=sobre && claro<terapia) || (claro>=duvidas && fim-atual>48));
     borboleta.hidden = false;
     document.body.classList.add("em-voo");
     borboleta.style.transform = `translate3d(${cx-28}px,${cy-23.5}px,0) rotate(${giro}deg) scale(${largura/56})`;

@@ -13,6 +13,32 @@
   --accent:var(--p-accent);--line:#38450f40;--ink:#303727;--muted:#646753;--paper:#fff9ec;
   --s-2:8px;--s-4:16px;--s-5:22px;--s-6:32px;--s-7:44px;--gutter:7vw;--t-lead:24px;--nav:0px;
 }
+/* Seasonal art direction: restrained palette shifts keep the therapy brand intact. */
+html[data-season="natal"]{
+  --p-bg:#f0ece4;--p-surface:#e5e1d8;--p-ink:#27443b;--p-muted:#8b5a4e;
+  --p-accent:#27443b;--p-accent-ink:#f0ece4;--p-action:#27443b;--p-action-ink:#f0ece4;
+  --ink:#27352f;--muted:#63716a;--paper:#fff9ee;--line:#27443b40;
+}
+html[data-season="verao"]{
+  --p-bg:#f1ede3;--p-surface:#e5e5d7;--p-ink:#35534d;--p-muted:#b36b4b;
+  --p-accent:#35534d;--p-accent-ink:#f1ede3;--p-action:#35534d;--p-action-ink:#f1ede3;
+  --ink:#2d3d39;--muted:#6e7161;--paper:#fff9ed;--line:#35534d40;
+}
+html[data-season="outono"]{
+  --p-bg:#eee9df;--p-surface:#e3ded3;--p-ink:#4a4930;--p-muted:#a4664d;
+  --p-accent:#4a4930;--p-accent-ink:#eee9df;--p-action:#4a4930;--p-action-ink:#eee9df;
+  --ink:#39372b;--muted:#746957;--paper:#fff8eb;--line:#4a493040;
+}
+html[data-season="inverno"]{
+  --p-bg:#e9edeb;--p-surface:#dce4e2;--p-ink:#284b52;--p-muted:#657d85;
+  --p-accent:#284b52;--p-accent-ink:#e9edeb;--p-action:#284b52;--p-action-ink:#e9edeb;
+  --ink:#2d3d40;--muted:#627174;--paper:#f7fbfa;--line:#284b5240;
+}
+html[data-season="primavera"]{
+  --p-bg:#edf0e7;--p-surface:#e1e8dc;--p-ink:#405744;--p-muted:#a56e70;
+  --p-accent:#405744;--p-accent-ink:#edf0e7;--p-action:#405744;--p-action-ink:#edf0e7;
+  --ink:#304036;--muted:#687465;--paper:#fffaf0;--line:#40574440;
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 html:has(:focus-visible){scroll-behavior:auto}
@@ -66,6 +92,22 @@ a,button,summary{touch-action:manipulation}
 }
 .menu{display:none}
 .hero{background:#2d3027;position:relative;color:var(--paper);isolation:isolate;overflow:hidden}
+.seasonal-mark{display:inline-block;margin-left:10px;color:currentColor;opacity:.72;font:500 10px/1 var(--font-text);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
+html[data-season="natal"] .hero:before,
+html[data-season="inverno"] .hero:before,
+html[data-season="primavera"] .hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+  background:
+    radial-gradient(circle at 84% 18%,#f7dfbc 0 1px,transparent 1.7px),
+    radial-gradient(circle at 77% 30%,#f7dfbc 0 1px,transparent 1.7px),
+    radial-gradient(circle at 91% 38%,#f7dfbc 0 1px,transparent 1.7px);
+  background-size:92px 104px,137px 131px,113px 149px;
+}
+html[data-season="natal"] .hero:before{opacity:.32;background-color:#27443b}
+html[data-season="natal"] .hero em{color:#e8c789}
+html[data-season="outono"] .hero em{color:#e8b28c}
+html[data-season="inverno"] .hero em{color:#c2dadd}
+html[data-season="primavera"] .hero em{color:#e5c2c1}
 .camera,.landscape,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .landscape{object-position:62% center;transform-origin:66% 48%}
 .hero:after{content:"";z-index:-1;background:linear-gradient(180deg,rgba(18,24,20,.66),transparent 38%,transparent 66%,rgba(13,20,17,.46)),linear-gradient(90deg,rgba(20,27,22,.74),rgba(25,28,20,.53) 41%,transparent 68%)}
